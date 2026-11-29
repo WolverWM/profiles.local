@@ -70,7 +70,7 @@ require_once 'includes/header.php';
         <textarea name="content" rows="6" required><?php echo escape($_POST['content'] ?? $post['content']); ?></textarea>
 
         <?php if ($post['image_url']): ?>
-            <label>Текущее изображение (замена изображения не поддерживается — при необходимости удалите пост и создайте новый)</label>
+            <label>Текущее изображение (замена изображения не поддерживается - при необходимости удалите пост и создайте новый)</label>
             <img src="<?php echo escape($post['image_url']); ?>" alt="Текущее изображение поста" style="max-width:200px;border-radius:16px;margin-bottom:12px;">
         <?php endif; ?>
 

@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("UPDATE users SET profile_bg_url = NULL WHERE id = ?")->execute([$user['id']]);
             $message = '✅ Фоновое изображение удалено!';
         } elseif (isset($_FILES['profile_bg']) && $_FILES['profile_bg']['error'] !== UPLOAD_ERR_NO_FILE) {
-            // Свой (более строгий) набор ограничений: до 2 МБ, без GIF
+          
             $upload = uploadImage(
                 $_FILES['profile_bg'],
                 PROFILE_BG_UPLOAD_DIR,
@@ -234,7 +234,7 @@ require_once 'includes/header.php';
             <img src="<?php echo escape(avatarSrc($user['avatar_url'])); ?>" class="preview-avatar" alt="Текущий аватар пользователя <?php echo escape($user['username']); ?>">
             <input type="file" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp">
         </div>
-        <p class="field-hint">jpg, png, gif, webp — до 30 МБ</p>
+        <p class="field-hint">jpg, png, gif, webp - до 30 МБ</p>
         <button type="submit">Загрузить</button>
     </form>
 
@@ -252,7 +252,7 @@ require_once 'includes/header.php';
             </div>
         <?php endif; ?>
         <input type="file" name="profile_bg" accept="image/jpeg,image/png,image/webp">
-        <p class="field-hint">jpg, png, webp — до 50 МБ. Изображение будет полупрозрачным фоном шапки профиля.</p>
+        <p class="field-hint">jpg, png, webp - до 50 МБ. Изображение будет полупрозрачным фоном шапки профиля.</p>
         <button type="submit" name="update_profile_bg">Сохранить</button>
     </form>
 
@@ -313,7 +313,7 @@ require_once 'includes/header.php';
                 <input type="checkbox" name="separate_colors" value="1"
                        <?php echo !empty($user['separate_colors']) ? 'checked' : ''; ?>
                        id="separateColorsCheckbox">
-                Раздельная настройка фона и кнопок
+                Расширенная настройка
             </label>
         </div>
 
@@ -330,7 +330,7 @@ require_once 'includes/header.php';
             </div>
 
             <div class="theme-group" id="bgColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">
-                <label>Цвет фона</label>
+                <label>Цвет градиента</label>
                 <input type="color" name="bg_color" value="<?php echo escape((!empty($user['bg_color']) && $user['bg_color'] !== 'default') ? $user['bg_color'] : darkenColor($user['primary_color'] ?? '#00BCD4', 15)); ?>">
             </div>
             <div class="theme-group" id="buttonColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">
@@ -339,7 +339,7 @@ require_once 'includes/header.php';
             </div>
 
             <div class="theme-group" id="buttonTextColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">
-                <label>Цвет текста на кнопках</label>
+                <label>Цвет шрифта на кнопках</label>
                 <input type="color" name="button_text_color" id="buttonTextColorInput" value="<?php echo escape((!empty($user['button_text_color']) && $user['button_text_color'] !== 'default') ? $user['button_text_color'] : ($user['text_color'] ?? '#FFFFFF')); ?>">
             </div>
         </div>
@@ -372,7 +372,7 @@ require_once 'includes/header.php';
                 <option value="<?php echo $value; ?>" <?= (int)($user['grid_size'] ?? 2) === $value ? 'selected' : '' ?>><?php echo escape($label); ?></option>
             <?php endforeach; ?>
         </select>
-        <p class="field-hint"><i class="fas fa-circle-info"></i> Маленький — 4 колонки на экране, Средний — 3, Большой — 2 (карточки крупнее). На телефоне колонок всегда меньше.</p>
+        <p class="field-hint"><i class="fas fa-circle-info"></i> Маленький - 4 колонки на экране, средний - 3, большой - 2 (карточки крупнее). На телефоне колонок всегда меньше.</p>
 
         <label>Формат отображения постов</label>
         <select name="post_display_style">
@@ -394,7 +394,7 @@ require_once 'includes/header.php';
                 <!-- PayPal: не ссылка, а email или ID кошелька для переводов -->
                 <input type="text" name="paypal_url" placeholder="Email или ID кошелька PayPal" maxlength="100" value="<?php echo escape($user['paypal_url'] ?? ''); ?>">
             <?php elseif ($key === 'telegram'): ?>
-                <!-- Telegram: имя пользователя (с @), а не ссылка — сама ссылка t.me/... строится в socialLinkHref() -->
+                <!-- Telegram: имя пользователя (с @), а не ссылка - сама ссылка t.me/... строится в socialLinkHref() -->
                 <input type="text" name="telegram_username" placeholder="@username" maxlength="33" value="<?php echo escape($user['telegram_username'] ? '@' . $user['telegram_username'] : ''); ?>">
                 <p class="field-hint"><i class="fas fa-circle-info"></i> Только имя пользователя Telegram, без ссылки (например: @profiles_dev).</p>
 
@@ -406,7 +406,7 @@ require_once 'includes/header.php';
                     </div>
                 <?php endif; ?>
                 <input type="file" name="telegram_qr" accept="image/jpeg,image/png,image/webp">
-                <p class="field-hint">QR-код для Telegram (необязательно) — jpg, png, webp, до 2 МБ. Показывается на странице профиля рядом с иконками соцсетей.</p>
+                <p class="field-hint">QR-код для Telegram (необязательно) - jpg, png, webp, до 2 МБ. Отображается на странице профиля рядом с иконками соцсетей.</p>
             <?php else: ?>
                 <input type="url" name="<?php echo $key; ?>_url" placeholder="https://..." value="<?php echo escape($user[$key . '_url'] ?? ''); ?>">
             <?php endif; ?>

@@ -224,27 +224,47 @@ function initGridDragAndDrop() {
     });
 
     grid.addEventListener('dragover', function (e) {
-        e.preventDefault();
-        if (!draggedEl) return;
-        const afterEl = getDragAfterElement(grid, e.clientY);
-        if (afterEl == null) {
-            grid.appendChild(draggedEl);
-        } else {
-            grid.insertBefore(draggedEl, afterEl);
-        }
-    });
+    e.preventDefault();
+    if (!draggedEl) return;
+
+    const ref = getDragReference(grid, e.clientX, e.clientY);
+    if (ref == null) {
+        grid.appendChild(draggedEl);
+    } else {
+        grid.insertBefore(draggedEl, ref);
+    }
+});
 }
 
-function getDragAfterElement(container, y) {
+function getDragReference(container, x, y) {
     const items = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')];
-    return items.reduce((closest, child) => {
+    if (!items.length) return null;
+
+    let closest = null;
+    let minDist = Infinity;
+    for (const child of items) {
         const box = child.getBoundingClientRect();
-        const offset = y - box.top - box.height / 2;
-        if (offset < 0 && offset > closest.offset) {
-            return { offset: offset, element: child };
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        const dist = Math.hypot(x - cx, y - cy);
+        if (dist < minDist) {
+            minDist = dist;
+            closest = child;
         }
-        return closest;
-    }, { offset: -Infinity, element: null }).element;
+    }
+    if (!closest) return null;
+
+    const box = closest.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+
+    // Курсор правее или ниже центра ближайшей карточки -> вставляем ПОСЛЕ неё
+    const after = (x > cx) || (y > cy && x >= cx);
+    if (after) {
+        // «После» = перед следующим соседом (если он есть), иначе в конец
+        return closest.nextElementSibling; // если null — appendChild
+    }
+    return closest;
 }
 
 function saveGridOrder(grid) {
