@@ -1,7 +1,7 @@
 <?php
 /**
  * ============================================================
- * dashboard.php — личный кабинет: аватар, статус, цвета,
+ * dashboard.php - личный кабинет: аватар, статус, цвета,
  * сетка, соцссылки, график статистики, (для admin — админ-панель)
  * ============================================================
  */
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $profession = trim($_POST['profession'] ?? '');
         $badgeSelect = $_POST['status_badge'] ?? '';
         if ($badgeSelect === 'custom') {
-            // Пользователь выбрал "Другое" — берём текст из отдельного поля,
+            // Пользователь выбрал "Другое" - берём текст из отдельного поля,
             // а не из <select>, ограничиваем длину под колонку VARCHAR(50)
             $badge = trim($_POST['status_badge_custom'] ?? '');
             $badge = $badge !== '' ? mb_substr($badge, 0, 50) : null;
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $badge = array_key_exists($badgeSelect, statusBadgeOptions()) ? $badgeSelect : null;
         }
 
-        // Имя пользователя — по просьбе заказчика теперь можно менять после
+        // Имя пользователя -  можно менять после
         // регистрации (раньше задавалось один раз и не редактировалось)
         $newUsername = trim($_POST['username'] ?? $user['username']);
         $usernameOk = true;
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // --- ФОН КАРТОЧКИ ПРОФИЛЯ ---
     if (isset($_POST['update_profile_bg'])) {
         if (isset($_POST['remove_profile_bg'])) {
-            // Пользователь захотел вернуться к обычному цветовому фону —
+            // Пользователь захотел вернуться к обычному цветовому фону -
             // удаляем файл с диска (если он был) и очищаем поле в базе
             if (!empty($user['profile_bg_url'])) {
                 $oldPath = ROOT_PATH . '/' . $user['profile_bg_url'];
@@ -115,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $button = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['button_color'] ?? '') ? $_POST['button_color'] : $primary;
             $bg = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['bg_color'] ?? '') ? $_POST['bg_color'] : $primary;
             // Цвет текста на кнопках виден и сохраняется отдельно только при
-            // включённой "раздельной настройке" — иначе (как и bg/button)
+            // включённой "раздельной настройке" - иначе (как и bg/button)
             // остаётся 'default', и header.php сам подставит вместо него
             // обычный цвет шрифта темы (см. $finalButtonTextColor)
             $buttonText = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['button_text_color'] ?? '') ? $_POST['button_text_color'] : $text;
@@ -146,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['update_social'])) {
         $values = [];
         foreach (array_keys(socialPlatforms()) as $key) {
-            // Telegram обрабатывается отдельно ниже — это имя пользователя, а не ссылка
+            // Telegram обрабатывается отдельно ниже - это имя пользователя, а не ссылка
             if ($key === 'telegram') continue;
 
             $raw = trim($_POST[$key . '_url'] ?? '');
@@ -154,11 +154,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($raw === '') {
                 $values[$key] = null;
             } elseif ($key === 'paypal') {
-                // PayPal — это email или ID кошелька, а не ссылка, поэтому
+                // PayPal - это email или ID кошелька, а не ссылка, поэтому
                 // проверяем только длину, а не формат URL (иначе поле сохранить не получится)
                 $values[$key] = (mb_strlen($raw) <= 100) ? $raw : null;
             } else {
-                // Если пользователь забыл написать "https://" — молча дописываем сами,
+                // Если пользователь забыл написать "https://" - молча дописываем сами,
                 // иначе filter_var() отбраковывает такую ссылку и поле тихо не сохраняется
                 if (!preg_match('~^https?://~i', $raw)) {
                     $raw = 'https://' . $raw;
@@ -168,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Telegram: имя пользователя (с @ или без), а не ссылка. Разрешены только
-        // буквы/цифры/подчёркивание длиной 5-32 символа — реальные правила Telegram
+        // буквы/цифры/подчёркивание длиной 5-32 символа - реальные правила Telegram
         // для username; символ @ в начале необязателен и просто отбрасывается
         $telegramRaw = ltrim(trim($_POST['telegram_username'] ?? ''), '@');
         $telegramUsername = preg_match('/^[A-Za-z0-9_]{5,32}$/', $telegramRaw) ? $telegramRaw : null;
@@ -176,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare("UPDATE users SET instagram_url=?, telegram_username=?, github_url=?, vk_url=?, paypal_url=?, boosty_url=? WHERE id = ?")
             ->execute([$values['instagram'], $telegramUsername, $values['github'], $values['vk'], $values['paypal'], $values['boosty'], $user['id']]);
 
-        // QR-код Telegram: удаление либо загрузка нового — та же логика, что и у фона карточки профиля
+        // QR-код Telegram: удаление либо загрузка нового - та же логика, что и у фона карточки профиля
         if (isset($_POST['remove_telegram_qr'])) {
             if (!empty($user['telegram_qr_url'])) {
                 $oldPath = ROOT_PATH . '/' . $user['telegram_qr_url'];
@@ -271,7 +271,7 @@ require_once 'includes/header.php';
         <label>Профессиональный статус</label>
         <?php
         $currentBadge = $user['status_badge'] ?? '';
-        // "Кастомный" статус — это любое непустое значение status_badge,
+        // "Кастомный" статус - это любое непустое значение status_badge,
         // которое не совпадает ни с одним из пяти стандартных ключей
         $isCustomBadge = $currentBadge !== '' && !array_key_exists($currentBadge, statusBadgeOptions());
         ?>
@@ -295,7 +295,7 @@ require_once 'includes/header.php';
 
     <!-- ЦВЕТОВАЯ СХЕМА -->
     <?php
-    // Начальные цвета превью — те же вычисления, что и в includes/header.php,
+    // Начальные цвета превью - те же вычисления, что и в includes/header.php,
     // чтобы превью при открытии страницы совпадало с уже сохранённой темой
     // (дальше, при изменении любого пикера, JS обновляет их в реальном времени)
     $previewPrimary = $user['primary_color'] ?? '#00BCD4';
@@ -344,12 +344,12 @@ require_once 'includes/header.php';
             </div>
         </div>
         <!-- При выключенной "раздельной настройке" цвет текста кнопок скрыт
-             и не показывается отдельно от общего цвета шрифта — остаётся
+             и не показывается отдельно от общего цвета шрифта - остаётся
              только одна настройка цвета текста ("Цвет шрифта" выше), а текст
              на кнопках автоматически берёт то же значение (см. header.php) -->
         <p class="field-hint" id="buttonTextColorHint" style="<?php echo !empty($user['separate_colors']) ? 'display:none;' : ''; ?>"><i class="fas fa-circle-info"></i> Цвет текста на кнопках при выключенной раздельной настройке совпадает с цветом шрифта.</p>
 
-        <!-- Живое превью (задание "Live preview для цветовой схемы") — обновляется
+        <!-- Живое превью - обновляется
              JavaScript'ом (initColorPreview() в main.js) при каждом изменении любого
              пикера выше, ещё до нажатия "Применить схему" -->
         <div class="theme-preview" id="colorPreview" style="background: linear-gradient(135deg, <?php echo escape($previewPrimary); ?>, <?php echo escape($previewBg); ?>); color: <?php echo escape($previewText); ?>;">

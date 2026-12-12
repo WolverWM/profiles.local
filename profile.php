@@ -1,7 +1,7 @@
 <?php
 /**
  * ============================================================
- * profile.php — страница профиля пользователя
+ * profile.php - страница профиля пользователя
  * Шапка, соцссылки, сетка постов + текстовых блоков (drag-and-drop)
  * ============================================================
  */
@@ -28,7 +28,7 @@ if (!$profile) {
 
 $isOwnerView = isOwner((int)$profile['id']);
 
-// Владелец может добавить текстовый блок между постами (задание 2.4)
+// Владелец может добавить текстовый блок между постами
 $blockMessage = '';
 if ($isOwnerView && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_block'])) {
     csrf_require();
@@ -68,24 +68,24 @@ $followersCount = countFollowers($pdo, $profile['id']);
 $followingCount = countFollowing($pdo, $profile['id']);
 $isFollowingProfile = loggedIn() ? isFollowing($pdo, (int)$currentUserId, (int)$profile['id']) : false;
 $gridClass = gridSizeClass((int)($profile['grid_size'] ?? 2));
-// Фон карточки профиля: если владелец загрузил картинку — передаём её в CSS
-// через переменную --profile-bg-image; если нет — переменная просто не
+// Фон карточки профиля: если владелец загрузил картинку - передаём её в CSS
+// через переменную --profile-bg-image; если нет - переменная просто не
 // задаётся, и .profile-header остаётся на обычном цветовом фоне (см. style.css)
 $profileBgUrl = profileBgSrc($profile['profile_bg_url'] ?? null);
 // url() внутри CSS-переменной резолвится относительно файла, где эту
 // переменную читает var() (assets/css/style.css), а не относительно
-// текущей HTML-страницы — поэтому обычный относительный путь
+// текущей HTML-страницы - поэтому обычный относительный путь
 // "uploads/profile_bg/..." браузер искал бы внутри assets/css/uploads/...
 // и не находил. Путь от корня сайта ("/uploads/...") не зависит от того,
 // какой файл его резолвит, и работает всегда.
 $profileBgUrlAbs = $profileBgUrl ? '/' . ltrim($profileBgUrl, '/') : null;
-// Telegram — правая колонка шапки профиля (задание "Telegram-интеграция")
+// Telegram - правая колонка шапки профиля (задание "Telegram-интеграция")
 $telegramUsername = $profile['telegram_username'] ?? null;
 $telegramQrUrl = telegramQrSrc($profile['telegram_qr_url'] ?? null);
 
 $pageTitle = $profile['username'];
 $pageDescription = 'Профиль пользователя ' . $profile['username'] . ' в Profiles' . (!empty($profile['profession']) ? ' — ' . $profile['profession'] : '') . '.';
-// Цвета на этой странице — цвета ВЛАДЕЛЬЦА профиля (не того, кто сейчас смотрит),
+// Цвета на этой странице - цвета ВЛАДЕЛЬЦА профиля (не того, кто сейчас смотрит),
 // поэтому цветовая схема "принадлежит" пользователю, а не сессии просмотра
 $themeUser = $profile;
 require_once 'includes/header.php';
@@ -139,11 +139,11 @@ require_once 'includes/header.php';
         </div>
     </div>
 
-    <!-- Справа: соцссылки + Telegram (задание "Telegram-интеграция", раскладка шапки профиля) -->
+    <!-- Справа: соцссылки + Telegram (раскладка шапки профиля) -->
     <?php
-    // Соцссылки: показываем только заполненные (задание 2.4). Значение читается
-    // из своей колонки для каждой платформы через socialFieldName() — у большинства
-    // это "<ключ>_url", у Telegram — telegram_username (имя, а не ссылка)
+    // Соцссылки: показываем только заполненные. Значение читается
+    // из своей колонки для каждой платформы через socialFieldName() - у большинства
+    // это "<ключ>_url", у Telegram — telegram_username
     $links = [];
     foreach (socialPlatforms() as $key => $meta) {
         $value = $profile[socialFieldName($key)] ?? '';

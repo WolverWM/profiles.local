@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * main.js — общая логика: лайки, поиск/фильтры, слайдер,
+ * main.js - общая логика: лайки, поиск/фильтры, слайдер,
  * модальное окно поста, подписка, drag-and-drop сетки профиля
  * ============================================================
  */
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // ============================================================
-// ЛАЙКИ (делегирование событий — карточки могут перерисовываться)
+// ЛАЙКИ (делегирование событий - карточки могут перерисовываться)
 // ============================================================
 function initLikeButtons() {
     document.addEventListener('click', function (e) {
@@ -100,19 +100,19 @@ function initSearchAndFilters() {
 }
 
 // ============================================================
-// СЛАЙДЕР: автопрокрутка (задание 2.3)
+// СЛАЙДЕР: автопрокрутка
 // ============================================================
 function initSlider() {
     const slider = document.getElementById('sliderContainer');
     if (!slider) return;
 
-    // Шаг прокрутки — ширина ровно одной видимой "страницы" (5 карточек),
-    // а не фиксированные пиксели: slider.clientWidth — это и есть ширина
-    // видимой области контейнера (задание "показывать следующие 5 постов").
+    // Шаг прокрутки - ширина ровно одной видимой "страницы" (5 карточек),
+    // а не фиксированные пиксели: slider.clientWidth - это и есть ширина
+    // видимой области контейнера.
     function scrollToNextPage() {
         const maxScroll = slider.scrollWidth - slider.clientWidth;
         if (slider.scrollLeft >= maxScroll - 5) {
-            // Дошли до конца (последние из 9 постов) — прокрутка зацикливается сначала
+            // Дошли до конца (последние из 9 постов) - прокрутка зацикливается сначала
             slider.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
             slider.scrollBy({ left: slider.clientWidth, behavior: 'smooth' });
@@ -129,7 +129,7 @@ function initSlider() {
 }
 
 // ============================================================
-// МОДАЛЬНОЕ ОКНО ПОЛНОЙ ВЕРСИИ ПОСТА (задание 2.7)
+// МОДАЛЬНОЕ ОКНО ПОЛНОЙ ВЕРСИИ ПОСТА
 // ============================================================
 function initPostModal() {
     const modal = document.getElementById('postModal');
@@ -202,7 +202,7 @@ function initFollowButton() {
 }
 
 // ============================================================
-// DRAG-AND-DROP СЕТКИ ПРОФИЛЯ (задание 2.4, только владелец)
+// DRAG-AND-DROP СЕТКИ ПРОФИЛЯ
 // ============================================================
 function initGridDragAndDrop() {
     const grid = document.getElementById('profileGrid');
@@ -262,7 +262,7 @@ function getDragReference(container, x, y) {
     const after = (x > cx) || (y > cy && x >= cx);
     if (after) {
         // «После» = перед следующим соседом (если он есть), иначе в конец
-        return closest.nextElementSibling; // если null — appendChild
+        return closest.nextElementSibling; // если null —- appendChild
     }
     return closest;
 }
@@ -316,7 +316,7 @@ function initSeparateColorsToggle() {
     const buttonTextHint = document.getElementById('buttonTextColorHint');
     if (!checkbox || !bgGroup || !buttonGroup) return;
     checkbox.addEventListener('change', function () {
-        // "block" (не "flex"!) — чтобы каждая .theme-group сама осталась
+        // "block" (не "flex"!) - чтобы каждая .theme-group сама осталась
         // колонкой (подпись сверху, кружок цвета снизу); при этом как
         // flex-элемент внутри .theme-colors-row она всё равно встанет
         // в общий горизонтальный ряд вместе с остальными цветами.
@@ -324,7 +324,7 @@ function initSeparateColorsToggle() {
         bgGroup.style.display = display;
         buttonGroup.style.display = display;
         // Цвет текста на кнопках показывается только вместе с раздельной
-        // настройкой — иначе в форме было бы два разных поля цвета текста
+        // настройкой - иначе в форме было бы два разных поля цвета текста
         // сразу (общий "Цвет шрифта" и "Цвет текста на кнопках"), хотя при
         // выключенной галочке кнопки и так берут цвет текста темы.
         if (buttonTextGroup) buttonTextGroup.style.display = display;
@@ -333,7 +333,7 @@ function initSeparateColorsToggle() {
 }
 
 // ============================================================
-// ПОЛЕ ВВОДА КАСТОМНОГО СТАТУСА (dashboard.php) — показывается,
+// ПОЛЕ ВВОДА КАСТОМНОГО СТАТУСА (dashboard.php) - показывается,
 // когда в списке "Профессиональный статус" выбрано "Другое"
 // ============================================================
 function initCustomStatusBadge() {
@@ -348,7 +348,7 @@ function initCustomStatusBadge() {
 // ============================================================
 // ЖИВОЕ ПРЕВЬЮ ЦВЕТОВОЙ СХЕМЫ (dashboard.php, задание "Live preview")
 // ============================================================
-// JS-версии darkenColor()/lightenColor() из includes/functions.php — нужны,
+// JS-версии darkenColor()/lightenColor() из includes/functions.php - нужны,
 // чтобы превью правильно показывало АВТОМАТИЧЕСКИЙ фон/цвет кнопок (когда
 // галочка "раздельная настройка" выключена), а не только выбранные вручную.
 function darkenColorJs(hex, percent) {
@@ -383,7 +383,7 @@ function initColorPreview() {
         const primary = primaryInput.value;
         const text = textInput.value;
         // Если галочка выключена, реальная страница вычисляет фон/кнопки
-        // автоматически из основного цвета — превью повторяет ту же логику,
+        // автоматически из основного цвета - превью повторяет ту же логику,
         // а не берёт значения скрытых полей (они могут быть устаревшими).
         // Цвет текста на кнопках при выключенной галочке точно так же
         // совпадает с общим цветом шрифта, а не с (тоже скрытым) buttonTextInput.

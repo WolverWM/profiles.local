@@ -17,13 +17,13 @@ if (!headers_sent()) {
     http_response_code(404);
 }
 
-$pageTitle = 'Страница не найдена';
+$pageTitle = 'Что-то пошло не так!';
 require_once 'includes/header.php';
 ?>
 
 <div class="error-page">
     <div class="error-icon">📄</div>
-    <h1>404 — Страница не найдена</h1>
+    <h1>404 - Страница не найдена</h1>
     <p>Такой страницы не существует или она была удалена.</p>
     <a href="index.php" class="btn"><i class="fas fa-house"></i> Вернуться на главную</a>
 </div>

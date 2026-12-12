@@ -6,7 +6,7 @@
     </div>
 
     <!-- ============================================================
-         Модальное окно полной версии поста (задание 2.7)
+         Модальное окно полной версии поста
          Заполняется через ajax/get_post.php при клике на карточку
          ============================================================ -->
     <div id="postModal" class="modal-overlay" hidden>
@@ -18,7 +18,7 @@
 
     <?php if (!empty($showTutorial)): ?>
     <!-- ============================================================
-         Туториал для новых пользователей: 4 шага (задание 2.7)
+         Туториал для новых пользователей: 4 шага
          Показывается один раз, пока tutorial_completed = 0
          ============================================================ -->
     <div id="tutorialModal" class="modal-overlay">
@@ -57,7 +57,7 @@
     </div>
     <?php endif; ?>
 
-    <?php // ?v=время правки файла — та же защита от устаревшего кэша браузера, что и для style.css ?>
+    <?php // ?v=время правки файла - та же защита от устаревшего кэша браузера, что и для style.css ?>
     <script src="assets/js/validate.js?v=<?php echo filemtime(ROOT_PATH . '/assets/js/validate.js'); ?>"></script>
     <script src="assets/js/main.js?v=<?php echo filemtime(ROOT_PATH . '/assets/js/main.js'); ?>"></script>
     <?php if (!empty($showTutorial)): ?>
