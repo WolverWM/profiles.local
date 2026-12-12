@@ -962,12 +962,48 @@ form label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6
 
 @media (max-width: 768px) {
     .container { padding: 0 14px 30px; }
-    nav { justify-content: center; padding: 10px 14px; }
-    .nav-avatar { order: 1; }
-    .nav-center { order: 2; width: 100%; justify-content: center; }
-    .nav-right { order: 3; width: 100%; justify-content: center; }
-    nav a span { display: none; }
-    nav a { padding: 10px; font-size: 16px; }
+    nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 10px 14px;
+}
+
+.search-bar {
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 10px 14px;
+}
+
+.nav-avatar {
+    order: 2;
+    flex-shrink: 0;
+}
+
+.nav-center {
+    order: 1;
+    width: auto;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.nav-right {
+    order: 3;
+    width: auto;
+    flex: 1;
+    justify-content: flex-start;
+}
+
+nav a span {
+    display: none;
+}
+
+nav a {
+    padding: 10px;
+    font-size: 16px;
+}
 
     .posts-grid,
     .posts-grid.grid-small,
