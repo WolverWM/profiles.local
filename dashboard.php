@@ -101,9 +101,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // --- ЦВЕТОВАЯ СХЕМА (задание 2.6, 8) ---
+    // --- ЦВЕТОВАЯ СХЕМА ---
     if (isset($_POST['update_colors'])) {
-        $primary = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['primary_color'] ?? '') ? $_POST['primary_color'] : '#00BCD4';
+        $primary = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['primary_color'] ?? '') ? $_POST['primary_color'] : '#6B8B82';
         $text = preg_match('/^#[0-9a-fA-F]{6}$/', $_POST['text_color'] ?? '') ? $_POST['text_color'] : '#FFFFFF';
         $separate = isset($_POST['separate_colors']) ? 1 : 0;
 
@@ -298,7 +298,7 @@ require_once 'includes/header.php';
     // Начальные цвета превью - те же вычисления, что и в includes/header.php,
     // чтобы превью при открытии страницы совпадало с уже сохранённой темой
     // (дальше, при изменении любого пикера, JS обновляет их в реальном времени)
-    $previewPrimary = $user['primary_color'] ?? '#00BCD4';
+    $previewPrimary = $user['primary_color'] ?? '#6B8B82';
     $previewBg = (!empty($user['bg_color']) && $user['bg_color'] !== 'default') ? $user['bg_color'] : darkenColor($previewPrimary, 15);
     $previewButton = (!empty($user['button_color']) && $user['button_color'] !== 'default') ? $user['button_color'] : lightenColor($previewPrimary, 25);
     $previewText = $user['text_color'] ?? '#FFFFFF';
@@ -321,7 +321,7 @@ require_once 'includes/header.php';
         <div class="theme-colors-row">
             <div class="theme-group">
                 <label>Основной цвет</label>
-                <input type="color" name="primary_color" value="<?php echo escape($user['primary_color'] ?? '#00BCD4'); ?>">
+                <input type="color" name="primary_color" value="<?php echo escape($user['primary_color'] ?? '#6B8B82'); ?>">
             </div>
 
             <div class="theme-group">
@@ -331,11 +331,11 @@ require_once 'includes/header.php';
 
             <div class="theme-group" id="bgColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">
                 <label>Цвет градиента</label>
-                <input type="color" name="bg_color" value="<?php echo escape((!empty($user['bg_color']) && $user['bg_color'] !== 'default') ? $user['bg_color'] : darkenColor($user['primary_color'] ?? '#00BCD4', 15)); ?>">
+                <input type="color" name="bg_color" value="<?php echo escape((!empty($user['bg_color']) && $user['bg_color'] !== 'default') ? $user['bg_color'] : darkenColor($user['primary_color'] ?? '#6B8B82', 15)); ?>">
             </div>
             <div class="theme-group" id="buttonColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">
                 <label>Цвет кнопок</label>
-                <input type="color" name="button_color" value="<?php echo escape((!empty($user['button_color']) && $user['button_color'] !== 'default') ? $user['button_color'] : lightenColor($user['primary_color'] ?? '#00BCD4', 25)); ?>">
+                <input type="color" name="button_color" value="<?php echo escape((!empty($user['button_color']) && $user['button_color'] !== 'default') ? $user['button_color'] : lightenColor($user['primary_color'] ?? '#6B8B82', 25)); ?>">
             </div>
 
             <div class="theme-group" id="buttonTextColorGroup" style="<?php echo !empty($user['separate_colors']) ? '' : 'display:none;'; ?>">

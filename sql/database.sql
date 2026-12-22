@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   -- подписан по statusBadgeOptions()), либо произвольный текст, если
   -- пользователь выбрал в личном кабинете "Другое" и ввёл статус вручную.
   `status_badge` VARCHAR(50) DEFAULT NULL,
-  `primary_color` VARCHAR(7) DEFAULT '#00BCD4',
+  `primary_color` VARCHAR(7) DEFAULT '#6B8B82',
   `button_color` VARCHAR(7) DEFAULT 'default',
   `bg_color` VARCHAR(7) DEFAULT 'default',
   `text_color` VARCHAR(7) DEFAULT '#FFFFFF',
@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS `post_edits` (
 -- --------------------------------------------------------
 
 INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `avatar_url`, `bio`, `profession`, `status_badge`, `role`, `primary_color`, `button_color`, `bg_color`, `text_color`) VALUES
-(1, 'admin', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'assets/img/default-avatar.png', 'Администратор сети Profiles.', 'Администратор', 'active', 'admin', '#00BCD4', 'default', 'default', '#FFFFFF'),
+(1, 'admin', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'assets/img/default-avatar.png', 'Администратор сети Profiles.', 'Администратор', 'active', 'admin', '#6B8B82', 'default', 'default', '#FFFFFF'),
 (2, 'Diana', 'diana@example.com', '$2y$10$GDtCqF4X/kEW3Dw28a3JQ.L3dMffzlOi20RTHliPz/Z2xh8MnTKQW', 'assets/img/default-avatar.png', 'Разработчик проекта Profiles.', 'Веб-разработчик', 'student', 'user', '#8c2b84', '#FF6B6B', '#2E4053', '#FFFFFF');
 
 INSERT INTO `posts` (`id`, `user_id`, `title`, `content`, `image_url`, `post_type`, `created_at`) VALUES

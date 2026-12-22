@@ -35,9 +35,9 @@ define('SITE_URL', 'http://profiles.local/');
 define('ROOT_PATH', dirname(__DIR__));
 define('AVATAR_UPLOAD_DIR', ROOT_PATH . '/uploads/avatars/');
 define('POST_UPLOAD_DIR', ROOT_PATH . '/uploads/posts/');
-// Фоновое изображение карточки профиля (задание "Фон карточки профиля")
+// Фоновое изображение карточки профиля
 define('PROFILE_BG_UPLOAD_DIR', ROOT_PATH . '/uploads/profile_bg/');
-// QR-код Telegram (задание "Telegram-интеграция")
+// QR-код Telegram
 define('TELEGRAM_QR_UPLOAD_DIR', ROOT_PATH . '/uploads/telegram_qr/');
 define('AVATAR_UPLOAD_URL', 'uploads/avatars/');
 define('POST_UPLOAD_URL', 'uploads/posts/');
@@ -53,14 +53,14 @@ define('MAX_FILE_SIZE', 30 * 1024 * 1024); // 30 МБ — для аватаро�
 define('ALLOWED_IMAGE_TYPES', ['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
 define('ALLOWED_IMAGE_EXTENSIONS', ['jpg', 'jpeg', 'png', 'gif', 'webp']);
 
-// Фон карточки профиля — отдельные, более строгие ограничения по заданию:
-// максимум 50 МБ и без GIF (анимированный фон карточки был бы неуместен)
-define('MAX_PROFILE_BG_SIZE', 50 * 1024 * 1024); // 2 МБ
+// Фон карточки профиля
+// максимум 50 МБ и без GIF
+define('MAX_PROFILE_BG_SIZE', 50 * 1024 * 1024); // 50 МБ
 define('ALLOWED_PROFILE_BG_TYPES', ['image/jpeg', 'image/png', 'image/webp']);
 define('ALLOWED_PROFILE_BG_EXTENSIONS', ['jpg', 'jpeg', 'png', 'webp']);
 
 // QR-код Telegram — те же ограничения, что и у фона карточки профиля
-define('MAX_TELEGRAM_QR_SIZE', 10 * 1024 * 1024); // 2 МБ
+define('MAX_TELEGRAM_QR_SIZE', 10 * 1024 * 1024); // 10 МБ
 define('ALLOWED_TELEGRAM_QR_TYPES', ['image/jpeg', 'image/png', 'image/webp']);
 define('ALLOWED_TELEGRAM_QR_EXTENSIONS', ['jpg', 'jpeg', 'png', 'webp']);
 

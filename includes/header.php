@@ -3,7 +3,7 @@
  * ============================================================
  * header.php
  * Шапка сайта: навигация с фиксированным аватаром + CSS-переменные
- * для динамической цветовой схемы пользователя (задание 2.2, 2.8, 8)
+ * для динамической цветовой схемы пользователя
  * ============================================================
  */
 
@@ -12,8 +12,8 @@ $user = $isLoggedIn ? $_SESSION['user'] : null;
 $isAdmin = $isLoggedIn && ($user['role'] ?? '') === 'admin';
 $avatarUrl = avatarSrc($user['avatar_url'] ?? null);
 
-// Цветовая схема закреплена за пользователем, а не за сессией (задание "динамическая
-// цветовая схема"): каждая страница может ДО подключения header.php задать
+// Цветовая схема закреплена за пользователем, а не за сессией:
+//  каждая страница может ДО подключения header.php задать
 // $themeUser — чей именно набор цветов показывать (например, profile.php
 // передаёт сюда владельца просматриваемого профиля). Если страница этого не
 // сделала — используем цвета текущего авторизованного пользователя (лента,
@@ -31,7 +31,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 // Фон = основной цвет, затемнённый на 15%. Кнопки = основной цвет, осветлённый на 25%.
 $finalButtonColor = ($buttonColor && $buttonColor !== 'default') ? $buttonColor : lightenColor($primaryColor, 25);
 $finalBgColor = ($bgColor && $bgColor !== 'default') ? $bgColor : darkenColor($primaryColor, 15);
-// Цвет текста на кнопках — отдельная настройка (задание "Раздельный цвет текста кнопок"),
+// Цвет текста на кнопках — отдельная настройка,
 // по умолчанию (не задан или 'default') совпадает с общим цветом текста темы, как и раньше.
 $finalButtonTextColor = ($buttonTextColor && $buttonTextColor !== 'default') ? $buttonTextColor : $textColor;
 $showTutorial = $isLoggedIn && empty($user['tutorial_completed']);
@@ -64,7 +64,7 @@ $metaDescription = $pageDescription ?? 'Profiles — локальная соци
              старые стили, пока кэш не истечёт сам) */ ?>
     <link rel="stylesheet" href="assets/css/style.css?v=<?php echo filemtime(ROOT_PATH . '/assets/css/style.css'); ?>">
     <style>
-        /* Динамическая цветовая схема — переменные грузятся из БД (раздел 8 ТЗ) */
+        /* Динамическая цветовая схема — переменные грузятся из БД */
         :root {
             --primary-color: <?php echo escape($primaryColor); ?>;
             --button-color: <?php echo escape($finalButtonColor); ?>;
@@ -87,7 +87,7 @@ $metaDescription = $pageDescription ?? 'Profiles — локальная соци
 <div class="container">
 
 <!-- ============================================================
-     ФИКСИРОВАННАЯ НАВИГАЦИЯ С АВАТАРОМ (задание 2.2)
+     ФИКСИРОВАННАЯ НАВИГАЦИЯ С АВАТАРОМ
      ============================================================ -->
 <nav>
     <!-- Аватар слева: клик -> в свой профиль -->

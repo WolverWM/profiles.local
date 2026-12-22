@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'email' => $found['email'],
                 'avatar_url' => $found['avatar_url'],
                 'role' => $found['role'] ?? 'user',
-                'primary_color' => $found['primary_color'] ?? '#00BCD4',
+                'primary_color' => $found['primary_color'] ?? '#6B8B82',
                 'text_color' => $found['text_color'] ?? '#FFFFFF',
                 'button_color' => $found['button_color'] ?? 'default',
                 'bg_color' => $found['bg_color'] ?? 'default',

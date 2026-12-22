@@ -14,7 +14,7 @@ html, body {
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg, var(--primary-color, #00BCD4), var(--bg-color, #006064));
+    background: linear-gradient(135deg, var(--primary-color, #6B8B82), var(--bg-color, #8ab3a7));
     background-attachment: fixed;
 }
 
